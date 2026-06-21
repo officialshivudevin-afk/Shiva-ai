@@ -5,6 +5,8 @@ export default function Home() {
   const [chat, setChat] = useState([]);
 
   const sendMessage = async () => {
+    if (!message) return;
+
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: {
@@ -20,11 +22,11 @@ export default function Home() {
   };
 
   return (
-    <div style={{ padding: 20 }}>
+    <div style={{ padding: 20, fontFamily: "Arial" }}>
       <h2>Shiva AI 🤖</h2>
 
       {chat.map((c, i) => (
-        <div key={i}>
+        <div key={i} style={{ marginBottom: 10 }}>
           <p><b>You:</b> {c.user}</p>
           <p><b>AI:</b> {c.bot}</p>
         </div>
@@ -34,8 +36,11 @@ export default function Home() {
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         placeholder="Type message..."
+        style={{ width: "70%", padding: 8 }}
       />
-      <button onClick={sendMessage}>Send</button>
+      <button onClick={sendMessage} style={{ padding: 8 }}>
+        Send
+      </button>
     </div>
   );
-    }
+        }
