@@ -1,0 +1,31 @@
+hereexport default async function handler(req, res) {
+  const userMessage = req.body.message;
+
+  const response = await fetch(
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?kkey=process.env.GEMINI_API_KEY",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [
+              {
+                text: "You are Shiva AI. Speak Kannada + simple English. Help students earn money. " + userMessage,
+              },
+            ],
+          },
+        ],
+      }),
+    }
+  );
+
+  const data = await response.json();
+
+  const reply =
+    data.candidates?.[0]?.content?.parts?.[0]?.text || "No response";
+
+  res.status(200).json({ reply });
+}
